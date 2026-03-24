@@ -2,9 +2,16 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
-// Basic route for root path
+// Middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Serve frontend folder as static files
+app.use(express.static('frontend'));
+
+// Root redirect to login page
 app.get('/', (req, res) => {
-  res.send('Hello World');
+  res.redirect('/login.html');
 });
 
 // Start the server
