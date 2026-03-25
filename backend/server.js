@@ -1,13 +1,12 @@
 /**
  * server.js
- * Express application entry point.
- * Handles middleware, session, static files, and route mounting.
+ * Clean backend + frontend serving setup
  */
 
 require("dotenv").config();
 const express = require("express");
 const session = require("express-session");
-const MongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 const passport = require("passport");
 const path = require("path");
 const cors = require("cors");
@@ -16,15 +15,15 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 
-require("./config/passport"); // Initialize Passport Google strategy
+require("./config/passport");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// ── Connect to MongoDB ────────────────────────────────────
+// ── Connect DB ─────────────────────────
 connectDB();
 
-// ── Middleware ────────────────────────────────────────────
+// ── Middleware ─────────────────────────
 app.use(
   cors({
     origin: process.env.BASE_URL || "http://localhost:3000",
@@ -35,43 +34,35 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// ── Session ───────────────────────────────────────────────
+// ── Session ───────────────────────────
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "fallback_secret",
+    secret: process.env.SESSION_SECRET || "secret",
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
       mongoUrl: process.env.MONGODB_URI,
-      ttl: 14 * 24 * 60 * 60, // 14 days
     }),
-    cookie: {
-      secure: process.env.NODE_ENV === "production",
-      httpOnly: true,
-      maxAge: 14 * 24 * 60 * 60 * 1000,
-    },
   }),
 );
 
-// ── Passport ──────────────────────────────────────────────
+// ── Passport ──────────────────────────
 app.use(passport.initialize());
 app.use(passport.session());
 
-// ── Routes ────────────────────────────────────────────────
+// ── API Routes ────────────────────────
 app.use("/auth", authRoutes);
 app.use("/api", courseRoutes);
 
-// ── Serve Frontend Static Files ───────────────────────────
+// ── Serve Frontend (VERY IMPORTANT) ───
 app.use(express.static(path.join(__dirname, "../frontend")));
 
-// Root redirect → login
+// Root → login page
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "../frontend/login.html"));
 });
 
-// ── Start Server ──────────────────────────────────────────
+// ── Start Server ──────────────────────
 app.listen(PORT, () => {
   console.log(`✅ Server running on http://localhost:${PORT}`);
 });
-
-module.exports = app;
