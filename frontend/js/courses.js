@@ -50,3 +50,44 @@ function bindEvents() {
   saveCourseBtn.addEventListener('click', saveCourse);
   logoutBtn.addEventListener('click', logout);
 }
+
+async function loadCourses() {
+  try {
+    const res = await fetch('/api/courses');
+    if (!res.ok) throw new Error('Failed to load courses');
+    courses = await res.json();
+    renderCourses();
+    updateStats();
+  } catch (err) {
+    showToast('Failed to load courses', 'error');
+  }
+}
+
+function renderCourses() {
+  if (courses.length === 0) {
+    emptyState.style.display = 'block';
+    moduleList.innerHTML = '';
+    moduleList.appendChild(emptyState);
+    return;
+  }
+  emptyState.style.display = 'none';
+  moduleList.innerHTML = '';
+  courses.forEach((course, index) => {
+    const item = document.createElement('div');
+    const statusClass = course.enrollStatus?.toLowerCase().replace(/\s+/g, '') || 'open';
+    item.className = `module-item ${statusClass === 'enrolled' ? 'enrolled' : statusClass === 'closed' ? 'closed' : ''}`;
+    item.innerHTML = `
+      <div class="module-index ${statusClass === 'enrolled' ? 'module-enrolled' : ''}">${index + 1}</div>
+      <div class="module-body">
+        <div class="module-title">${escapeHtml(course.title)}</div>
+        <div class="module-meta">${escapeHtml(course.semester)} · ${escapeHtml(course.details)}</div>
+      </div>
+      <span class="module-badge badge-${statusClass}">${escapeHtml(course.enrollStatus)}</span>
+      <div class="module-actions">
+        <button class="action-btn edit" onclick="openEditForm('${course._id}')">Edit</button>
+        <button class="action-btn delete" onclick="deleteCourse('${course._id}')">Delete</button>
+      </div>
+    `;
+    moduleList.appendChild(item);
+  });
+}
