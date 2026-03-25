@@ -167,3 +167,26 @@ async function saveCourse() {
 }
 
 window.openEditForm = openEditForm;
+
+async function deleteCourse(id) {
+  if (!confirm('Are you sure you want to delete this course?')) return;
+  try {
+    const res = await fetch(`/api/course/${id}`, { method: 'DELETE' });
+    if (!res.ok) throw new Error('Failed to delete course');
+    await loadCourses();
+    showToast('Course deleted', 'success');
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+}
+
+async function logout() {
+  try {
+    await fetch('/auth/logout');
+    window.location.href = '/login.html';
+  } catch {
+    window.location.href = '/login.html';
+  }
+}
+
+window.deleteCourse = deleteCourse;
