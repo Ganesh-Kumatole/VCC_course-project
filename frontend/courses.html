@@ -103,11 +103,47 @@
 
         <!-- Course Module List -->
         <div class="module-list" id="moduleList">
+          <!-- Populated by JS -->
           <div class="empty-state" id="emptyState">
             <p>No courses yet. Click <strong>+ Add Course</strong> to get started.</p>
           </div>
         </div>
       </section>
+
+      <!-- Sidebar (Right) -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-avatar-wrap">
+            <img class="sidebar-avatar" id="sidebarAvatar" src="" alt="User"/>
+          </div>
+          <div class="sidebar-user-info">
+            <h4 id="sidebarName">—</h4>
+            <p id="sidebarEmail" class="sidebar-email">—</p>
+          </div>
+          <div class="sidebar-divider"></div>
+          <p class="sidebar-label">Your Progress</p>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+          </div>
+          <p class="progress-pct" id="progressPct">0% enrolled</p>
+          <div class="sidebar-meta">
+            <div class="meta-item">
+              <span class="meta-num" id="metaSemesters">—</span>
+              <span class="meta-label">Semesters</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-num" id="metaCourses">0</span>
+              <span class="meta-label">Courses</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
 
   <script src="js/courses.js"></script>
 </body>
