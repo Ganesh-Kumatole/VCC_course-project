@@ -91,3 +91,79 @@ function renderCourses() {
     moduleList.appendChild(item);
   });
 }
+function openAddForm() {
+  editingId = null;
+  editCourseId.value = '';
+  formTitle.textContent = 'Add New Course';
+  saveCourseBtn.textContent = 'Save Course';
+  clearFormFields();
+  courseFormPanel.style.display = 'block';
+  courseFormPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function openEditForm(id) {
+  const course = courses.find(c => c._id === id);
+  if (!course) return;
+  editingId = id;
+  editCourseId.value = id;
+  formTitle.textContent = 'Edit Course';
+  saveCourseBtn.textContent = 'Update Course';
+  fTitle.value        = course.title || '';
+  fSemester.value     = course.semester || '';
+  fDetails.value      = course.details || '';
+  fEnrollStatus.value = course.enrollStatus || 'Open';
+  hideFormError();
+  courseFormPanel.style.display = 'block';
+  courseFormPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeForm() {
+  courseFormPanel.style.display = 'none';
+  clearFormFields();
+  hideFormError();
+  editingId = null;
+}
+
+async function saveCourse() {
+  const title        = fTitle.value.trim();
+  const semester     = fSemester.value.trim();
+  const details      = fDetails.value.trim();
+  const enrollStatus = fEnrollStatus.value;
+  if (!title || !semester || !details) {
+    showFormError('Please fill in all required fields.');
+    return;
+  }
+  const payload = { title, semester, details, enrollStatus };
+  saveCourseBtn.disabled = true;
+  saveCourseBtn.textContent = 'Saving...';
+  try {
+    let res;
+    if (editingId) {
+      res = await fetch(`/api/course/${editingId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+    } else {
+      res = await fetch('/api/course', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+    }
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.message || 'Failed to save course');
+    }
+    closeForm();
+    await loadCourses();
+    showToast(editingId ? 'Course updated!' : 'Course added!', 'success');
+  } catch (err) {
+    showFormError(err.message);
+  } finally {
+    saveCourseBtn.disabled = false;
+    saveCourseBtn.textContent = editingId ? 'Update Course' : 'Save Course';
+  }
+}
+
+window.openEditForm = openEditForm;
