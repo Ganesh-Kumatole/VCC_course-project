@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Courses — Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+  <!-- Top Navigation -->
+  <nav class="topnav">
+    <div class="topnav-left">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">MyCourses</span>
+    </div>
+    <div class="topnav-links">
+      <a href="courses.html" class="nav-link">Dashboard</a>
+      <a href="catalog.html" class="nav-link active">Catalog</a>
+    </div>
+    <div class="topnav-right">
+      <span class="user-name" id="userName">Loading...</span>
+      <img class="user-avatar" id="userAvatar" src="" alt="User"/>
+      <button class="logout-btn" id="logoutBtn">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header-banner">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <h2 class="hero-greeting">Catalog</h2>
+        <p class="hero-sub">All courses in your list. Filter by status or semester.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Filter Bar -->
+    <div class="catalog-filter-bar">
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="Open">Open</button>
+        <button class="filter-tab" data-filter="Enrolled">Enrolled</button>
+        <button class="filter-tab" data-filter="Waitlisted">Waitlisted</button>
+        <button class="filter-tab" data-filter="Closed">Closed</button>
+      </div>
+      <div class="catalog-search-wrap">
+        <input
+          type="text"
+          id="catalogSearch"
+          class="catalog-search"
+          placeholder="Search by title or semester..."
+        />
+      </div>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div class="catalog-grid" id="catalogGrid">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="empty-state" id="catalogEmpty" style="display:none; margin-top: 16px;">
+      <p>No courses match your filter.</p>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/catalog.js"></script>
+</body>
+</html>

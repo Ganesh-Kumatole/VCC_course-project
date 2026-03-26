@@ -2,22 +2,15 @@
   "name": "coursehub-express-app",
   "version": "1.0.0",
   "description": "Minimal Express web app for CourseHub",
-  "main": "app.js",
+  "main": "backend/server.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js"
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js"
   },
   "dependencies": {
     "express": "^4.18.2"
   },
   "devDependencies": {
     "nodemon": "^3.0.1"
-  },
-  "keywords": [
-    "express",
-    "nodejs",
-    "web"
-  ],
-  "author": "",
-  "license": "ISC"
+  }
 }
