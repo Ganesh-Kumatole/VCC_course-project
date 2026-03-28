@@ -1,15 +1,11 @@
-/**
- * routes/authRoutes.js
- * Google OAuth routes and session management.
- */
-
 const express = require("express");
 const passport = require("passport");
-const { getUser, logout } = require("../controllers/authController");
+const { getUser, logout, setRole } = require("../controllers/authController");
+const { isAuthenticated } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Initiate Google OAuth login
+// Initiate Google OAuth
 router.get(
   "/google",
   passport.authenticate("google", { scope: ["profile", "email"] }),
@@ -22,15 +18,23 @@ router.get(
     failureRedirect: "/login.html?error=auth_failed",
   }),
   (req, res) => {
-    // Success — redirect to courses dashboard
-    res.redirect("/courses.html");
+    // Route based on role
+    if (!req.user.role) return res.redirect("/role-select.html");
+    if (req.user.role === "student")
+      return res.redirect("/student-dashboard.html");
+    if (req.user.role === "teacher")
+      return res.redirect("/teacher-dashboard.html");
+    res.redirect("/login.html");
   },
 );
 
-// Return current user JSON
+// Get current user
 router.get("/user", getUser);
 
 // Logout
 router.get("/logout", logout);
+
+// Set role (first-time, protected)
+router.post("/role", isAuthenticated, setRole);
 
 module.exports = router;

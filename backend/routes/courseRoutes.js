@@ -1,28 +1,31 @@
 /**
  * routes/courseRoutes.js
- * REST API routes for course CRUD operations.
- * All routes are protected by isAuthenticated middleware.
+ * Course CRUD. Teacher-protected where needed.
  */
 
 const express = require("express");
-const { isAuthenticated } = require("../middleware/authMiddleware");
+const { isAuthenticated, isTeacher } = require("../middleware/authMiddleware");
 const {
   getAllCourses,
-  getCourseById,
+  getMyCourses,
+  getCourseStudents,
   createCourse,
   updateCourse,
   deleteCourse,
+  removeStudent,
 } = require("../controllers/courseController");
 
 const router = express.Router();
 
-// Apply auth middleware to all course routes
-router.use(isAuthenticated);
+// Public (but must be logged in)
+router.get("/courses", isAuthenticated, getAllCourses);
 
-router.get("/courses", getAllCourses); // GET  /api/courses
-router.get("/course/:id", getCourseById); // GET  /api/course/:id
-router.post("/course", createCourse); // POST /api/course
-router.put("/course/:id", updateCourse); // PUT  /api/course/:id
-router.delete("/course/:id", deleteCourse); // DELETE /api/course/:id
+// Teacher only
+router.get("/courses/my", isTeacher, getMyCourses);
+router.get("/courses/:id/students", isTeacher, getCourseStudents);
+router.post("/courses", isTeacher, createCourse);
+router.put("/courses/:id", isTeacher, updateCourse);
+router.delete("/courses/:id", isTeacher, deleteCourse);
+router.delete("/courses/:id/students/:studentId", isTeacher, removeStudent);
 
 module.exports = router;
