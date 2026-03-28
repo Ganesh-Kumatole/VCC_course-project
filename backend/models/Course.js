@@ -1,39 +1,34 @@
 /**
  * models/Course.js
- * Mongoose schema for a course record.
- * Each course belongs to a user (via userId reference).
+ * Course schema. Owned by a teacher.
+ * teacherName is denormalized for fast display.
  */
 
 const mongoose = require("mongoose");
 
 const CourseSchema = new mongoose.Schema(
   {
-    userId: {
+    title: {
+      type: String,
+      required: [true, "Title is required"],
+      trim: true,
+      maxlength: [120, "Title max 120 chars"],
+    },
+    description: {
+      type: String,
+      required: [true, "Description is required"],
+      trim: true,
+      maxlength: [500, "Description max 500 chars"],
+    },
+    teacherId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
-    title: {
+    teacherName: {
       type: String,
-      required: [true, "Course title is required"],
+      required: true,
       trim: true,
-      maxlength: [120, "Title cannot exceed 120 characters"],
-    },
-    details: {
-      type: String,
-      required: [true, "Course details are required"],
-      trim: true,
-      maxlength: [500, "Details cannot exceed 500 characters"],
-    },
-    semester: {
-      type: String,
-      required: [true, "Semester is required"],
-      trim: true,
-    },
-    enrollStatus: {
-      type: String,
-      enum: ["Open", "Enrolled", "Closed", "Waitlisted"],
-      default: "Open",
     },
   },
   { timestamps: true },
