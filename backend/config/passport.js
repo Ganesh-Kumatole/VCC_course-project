@@ -1,7 +1,7 @@
 /**
  * config/passport.js
- * Configures Passport.js with Google OAuth 2.0 strategy.
- * Handles user serialization/deserialization for sessions.
+ * Google OAuth 2.0 strategy.
+ * Creates user on first login, does NOT set role here.
  */
 
 const passport = require("passport");
@@ -17,18 +17,23 @@ passport.use(
     },
     async (accessToken, refreshToken, profile, done) => {
       try {
-        // Check if user already exists in DB
         let user = await User.findOne({ googleId: profile.id });
 
         if (!user) {
-          // Create new user on first login
+          // First login — create user WITHOUT role
           user = await User.create({
             googleId: profile.id,
-            displayName: profile.displayName,
             email: profile.emails[0]?.value,
+            name: profile.displayName,
             photo: profile.photos[0]?.value,
+            role: null, // role set separately on /api/role
           });
-          console.log(`✅ New user created: ${user.displayName}`);
+          console.log(`✅ New user: ${user.name} (${user.email})`);
+        } else {
+          // Update photo/name in case they changed on Google
+          user.photo = profile.photos[0]?.value || user.photo;
+          user.name = profile.displayName || user.name;
+          await user.save();
         }
 
         return done(null, user);
@@ -39,12 +44,8 @@ passport.use(
   ),
 );
 
-// Serialize user ID into session
-passport.serializeUser((user, done) => {
-  done(null, user._id);
-});
+passport.serializeUser((user, done) => done(null, user._id));
 
-// Deserialize user from session using ID
 passport.deserializeUser(async (id, done) => {
   try {
     const user = await User.findById(id);
