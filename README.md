@@ -9,12 +9,12 @@ A full-stack course management web application where **Teachers** create and man
 | Login | Role Selection | Student Dashboard |
 |-------|---------------|-------------------|
 | Centered card with Google Sign-In | Two-card layout to pick your role | Stats banner + enrolled course list |
-| ![alt text](image.png) | ![alt text](image-1.png) | ![alt text](image-2.png) |
+| ![login Page](frontend/assets/images/image.png) | ![Role Selection Page](frontend/assets/images/image-1.png) | ![Student Dashboard Page](frontend/assets/images/image-2.png) |
 
 | Course Catalog | Teacher Dashboard | Create Course |
 |----------------|-------------------|---------------|
 | Module list with enroll/unenroll + search | Course management table with enrolled student viewer | Course creation by teacher |
-| ![alt text](image-3.png) | ![alt text](image-4.png) | ![alt text](image-5.png) |
+| ![Course Catalog](frontend/assets/images/image-3.png) | ![Teacher Dashboard Page](frontend/assets/images/image-4.png) | ![Create Course Feature](frontend/assets/images/image-5.png) |
 
 ---
 
@@ -94,6 +94,8 @@ Group01FinalProject/
 │   ├── catalog.html                 # Browse all courses
 │   ├── css/
 │   │   └── style.css                # All styles (warm minimal theme)
+│   ├── assets/
+│   │   └── images/                  # Includes all images required for README.md
 │   └── js/
 │       ├── login.js                 # Auth check + redirect by role
 │       ├── role-select.js           # POST /api/role on first login
