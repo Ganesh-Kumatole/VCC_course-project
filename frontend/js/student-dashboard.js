@@ -97,9 +97,6 @@ async function updateStats() {
   document.getElementById('statTotal').textContent    = enrolledCourses.length;
   document.getElementById('statActive').textContent   = enrolledCourses.length;
 
-  const semesters = new Set(enrolledCourses.map(c => c.createdAt?.slice(0, 7))).size;
-  document.getElementById('statSemesters').textContent = semesters || 0;
-
   const pct = totalCourses > 0 ? Math.round((enrolledCourses.length / totalCourses) * 100) : 0;
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('progressPct').textContent =
