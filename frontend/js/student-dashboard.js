@@ -76,9 +76,6 @@ function renderCourses() {
         <div class="module-meta">By ${escapeHtml(course.teacherName || 'Teacher')} · ${escapeHtml(course.description)}</div>
       </div>
       <span class="module-badge badge-enrolled">Enrolled</span>
-      <div class="module-actions">
-        <button class="action-btn unenroll" onclick="confirmUnenroll('${course._id}', '${escapeHtml(course.title)}')">Unenroll</button>
-      </div>
     `;
     list.appendChild(item);
   });
@@ -107,17 +104,6 @@ function bindEvents() {
   document.getElementById('logoutBtn').addEventListener('click', logout);
 }
 
-async function confirmUnenroll(courseId, title) {
-  if (!confirm(`Unenroll from "${title}"?`)) return;
-  try {
-    const res = await fetch(`/api/enroll/${courseId}`, { method: 'DELETE' });
-    if (!res.ok) throw new Error('Failed to unenroll');
-    await loadEnrolledCourses();
-    showToast('Unenrolled successfully', 'success');
-  } catch (err) {
-    showToast(err.message, 'error');
-  }
-}
 
 async function logout() {
   await fetch('/auth/logout');
@@ -142,5 +128,3 @@ function escapeHtml(str) {
   if (!str) return '';
   return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
-
-window.confirmUnenroll = confirmUnenroll;
