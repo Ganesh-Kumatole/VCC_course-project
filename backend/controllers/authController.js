@@ -26,7 +26,7 @@ const logout = (req, res, next) => {
   });
 };
 
-// POST /api/role — Set role for first-time users
+// POST /auth/role — Set role for first-time users
 const setRole = async (req, res) => {
   try {
     const { role } = req.body;

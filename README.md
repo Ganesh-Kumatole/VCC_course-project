@@ -150,7 +150,7 @@ Group01FinalProject/
 | GET | `/auth/google/callback` | OAuth callback — routes by role |
 | GET | `/auth/user` | Return current session user |
 | GET | `/auth/logout` | Destroy session |
-| POST | `/api/role` | Set role for first-time users |
+| POST | `/auth/role` | Set role for first-time users |
 
 ### Courses (login required)
 | Method | Endpoint | Role | Description |
