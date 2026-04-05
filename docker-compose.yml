@@ -1,0 +1,93 @@
+# ============================================================
+# docker-compose.yml
+# ============================================================
+# Orchestrates 3 services:
+#   1. backend  — Node.js / Express API (server.js)
+#   2. frontend — Vanilla HTML/CSS/JS served by Nginx
+
+# Usage:
+#   Start:   docker-compose up --build
+#   Background: docker-compose up -d --build
+#   Stop:    docker-compose down
+#   Logs:    docker-compose logs -f backend
+# ============================================================
+
+services:
+
+  # ------------------------------------------------------------
+  # SERVICE 1: Backend — Node.js / Express
+  # ------------------------------------------------------------
+  backend:
+    build:
+      # IMPORTANT: context is the project ROOT (not ./backend)
+      # because package.json and node_modules are at the root.
+      context: .
+      # But the Dockerfile itself lives inside backend/
+      dockerfile: backend/Dockerfile
+
+    container_name: group01FinalProject-backend
+    restart: unless-stopped
+
+    # Map host port 5000 → container port 5000.
+    # Access directly: http://localhost:5000/api/...
+    # (Nginx also proxies /api/* internally via Docker DNS)
+    ports:
+      - "5000:3000"
+
+    # Runtime environment variables.
+    # These OVERRIDE anything in the image ENV layer.
+    # Secrets (JWT_SECRET, DB passwords) should be in backend/.env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # "mongo" resolves to the mongo container via Docker DNS
+      - MONGO_URI=${MONGODB_URI}
+
+    # Load your actual secrets from the root .env file.
+    # This file is listed in .dockerignore so it's NEVER baked
+    # into the image — it's only injected at runtime.
+    env_file:
+      - .env
+
+    networks:
+      - app-network
+
+  # ------------------------------------------------------------
+  # SERVICE 2: Frontend — Nginx (static HTML/CSS/JS)
+  # ------------------------------------------------------------
+  frontend:
+    build:
+      # Context is ./frontend — all static files live here.
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: group01FinalProject-frontend
+    restart: unless-stopped
+
+    # Users access the app at: http://localhost:3000
+    # Nginx inside the container listens on port 80,
+    # mapped to host port 3000.
+    ports:
+      - "3000:80"
+
+    # BACKEND_URL tells the nginx.conf template where to proxy
+    # /auth/* and /api/* requests. Uses Docker internal DNS locally.
+    environment:
+      - BACKEND_URL=http://backend:3000
+
+    # Frontend needs backend to be running for /api/ proxy to work
+    depends_on:
+      - backend
+
+    networks:
+      - app-network
+
+# ============================================================
+# Networks — all services on the same bridge network can
+# reach each other using their service names as hostnames.
+# e.g., backend can reach mongo at "mongo:27017"
+#       nginx can reach backend at "backend:5000"
+# ============================================================
+networks:
+  app-network:
+    driver: bridge
