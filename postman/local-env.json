@@ -1,0 +1,39 @@
+{
+	"id": "48987e34-60b2-491a-bfbb-b16bca73c280",
+	"name": "VCC_Project_Environment",
+	"values": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "session_cookie",
+			"value": "",
+			"type": "secret",
+			"enabled": true
+		},
+		{
+			"key": "course_1",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "student_1",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		},
+		{
+			"key": "course_2",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"_postman_variable_scope": "environment",
+	"_postman_exported_at": "2026-04-07T20:20:48.033Z",
+	"_postman_exported_using": "Postman/11.72.3"
+}

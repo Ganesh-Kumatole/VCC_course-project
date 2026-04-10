@@ -1,0 +1,2419 @@
+{
+	"info": {
+		"_postman_id": "fdb0749a-9f1f-4a0b-897f-549bb3a22320",
+		"name": "VCC_Project_Collection",
+		"description": "### Course Management Web App API Collection\n\nThis collection contains all the API routes for testing the Authentication, Course Management, and Enrollment features of the CourseHub project.\n\n**Environment Setup:**\nMake sure to select the `VCC_Project_Environment` and configure your `{{session_cookie}}` variable after logging into the application.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "53511615",
+		"_collection_link": "https://lunar-moon-1409675.postman.co/workspace/Suvan-Gururaj's-Workspace~c41b6864-3a07-4efe-89ed-06b9168795f2/collection/53511615-fdb0749a-9f1f-4a0b-897f-549bb3a22320?action=share&source=collection_link&creator=53511615"
+	},
+	"item": [
+		{
+			"name": "{{base_url}}/auth/user",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{session_cookie}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/auth/user",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"user"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/auth/user",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/auth/user",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"auth",
+								"user"
+							]
+						}
+					},
+					"status": "Unauthorized",
+					"code": 401,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "47"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2f-HPbY8Ml+54UQ+Txy1ETK5x3QFVM\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:37:52 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Not authenticated\"\n}"
+				},
+				{
+					"name": "{{base_url}}/auth/user",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/user",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"user"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "392"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"188-1FLQxiNUeHaKXJaY8apk7Xr3tME\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:49:27 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"_id\": \"69c7d5785f92e70628a975a1\",\n    \"googleId\": \"116916720616988025816\",\n    \"displayName\": \"SUVAN GURURAJ IIIT Dharwad\",\n    \"email\": \"23bcs129@iiitdwd.ac.in\",\n    \"photo\": \"https://lh3.googleusercontent.com/a/ACg8ocIfZxA_Nnc80BGholISw7wGsWakSoZcWYgAS8LsKg6hRqMfRL4=s96-c\",\n    \"createdAt\": \"2026-03-28T13:19:52.754Z\",\n    \"updatedAt\": \"2026-03-30T13:44:21.740Z\",\n    \"__v\": 0,\n    \"name\": \"SUVAN GURURAJ IIIT Dharwad\",\n    \"role\": \"student\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/auth/logout",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/auth/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"logout"
+					]
+				},
+				"description": "Gets the logout screen whether user is signed in or not"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/auth/logout",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/auth/logout",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Accept-Ranges",
+							"value": "bytes"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "public, max-age=0"
+						},
+						{
+							"key": "Last-Modified",
+							"value": "Mon, 30 Mar 2026 13:22:30 GMT"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"74d-19d3ee8ff98\""
+						},
+						{
+							"key": "Content-Type",
+							"value": "text/html; charset=UTF-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1869"
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:47:40 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "<!DOCTYPE html>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"UTF-8\"/>\n        <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n        <title>MyCourses — Sign In</title>\n        <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"/>\n        <link href=\"https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap\" rel=\"stylesheet\"/>\n        <link rel=\"stylesheet\" href=\"css/style.css\"/>\n    </head>\n    <body class=\"login-page\">\n        <div class=\"login-center\">\n            <div class=\"login-card\">\n                <div class=\"login-logo\">\n                    <span class=\"logo-diamond\">◈</span>\n                    <span class=\"logo-text\">MyCourses</span>\n                </div>\n                <h1 class=\"login-heading\">Sign in</h1>\n                <p class=\"login-desc\">Track the courses you're taking, have taken, or plan to take. Your list, your way.</p>\n                <a href=\"/auth/google\" class=\"google-btn\">\n                    <svg class=\"google-icon\" viewBox=\"0 0 48 48\">\n                        <path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/>\n                        <path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/>\n                        <path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/>\n                        <path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/>\n                    </svg>\n        Continue with Google\n                </a>\n                <p class=\"login-fine\">Courses are private to your account. Sign-in is handled by Google — we never see your password.</p>\n            </div>\n        </div>\n        <script src=\"js/login.js\"></script>\n    </body>\n</html>"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/auth/role",
+			"request": {
+				"auth": {
+					"type": "oauth2",
+					"oauth2": [
+						{
+							"key": "addTokenTo",
+							"value": "header",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Cookie",
+						"value": "{{session_cookie}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"role\":\"student\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/auth/role",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"auth",
+						"role"
+					]
+				},
+				"description": "if signed out: unauthorized\nif role not valid: invalid role\nif role already assigned: role already assigned\nif no role: successfully assigned role"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/auth/role",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\":\"friend\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"role"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "42"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2a-oH0X+b+ypVa8ZenvnmchHks9kik\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:55:41 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Invalid role\"\n}"
+				},
+				{
+					"name": "{{base_url}}/auth/role",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\":\"teacher\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"role"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "46"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2e-UC/0CNzlxiv0QSigFRbQkpqylDQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:57:23 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Role already set\"\n}"
+				},
+				{
+					"name": "{{base_url}}/auth/role",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\":\"teacher\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"role"
+							]
+						}
+					},
+					"status": "Unauthorized",
+					"code": 401,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "58"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3a-+JgxK///AC7a0sDgHpvwdbd+dvs\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 18:57:40 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Unauthorized. Please log in.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/auth/role",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Cookie",
+								"value": "{{session_cookie}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\":\"student\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/role",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"auth",
+								"role"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "33"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"21-RzxcZVcS2w80pubCAgkPsZ/lZHE\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:22:26 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"role\": \"student\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/enroll/my",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/enroll/my",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"enroll",
+						"my"
+					]
+				},
+				"description": "If student: shows list of enrolled courses\nIf teacher: false : student only"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/enroll/my",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"my"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "334"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"14e-ntGgwBTGUG/duZmJPiJq9FUA5s4\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:34:05 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"69cbb11dac1a4fbb2ffc9829\",\n        \"title\": \"Graphs and Social Networks\",\n        \"description\": \"The analysis of graph representations, properties, algorithms and real world applications\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:33:49.865Z\",\n        \"updatedAt\": \"2026-03-31T11:33:49.865Z\",\n        \"__v\": 0\n    }\n]"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/my",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"my"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:35:07 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[]"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/my",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"my"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-kpVgwG3U24WgwQ4+BaMhf/H0bC8\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:50:42 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Students only.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/enroll/{{course_1}}",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/enroll/{{course_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"enroll",
+						"{{course_1}}"
+					]
+				},
+				"description": "If not in course: enrolls\nIf already in course: already enrolled\n"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "50"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"32-TUIOEdIZz163WQ1DANdC+yBRY60\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:32:40 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Enrolled successfully\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "61"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3d-IM8skmhBH0WIUNRU78GudKbBsLM\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:33:25 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Already enrolled in this course\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-kpVgwG3U24WgwQ4+BaMhf/H0bC8\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:55:06 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Students only.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/enroll/{{course_1}}",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/enroll/{{course_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"enroll",
+						"{{course_1}}"
+					]
+				},
+				"description": "If enrolled: unenrolled successfully\nIf not enrolled: not enrolled"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "52"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"34-sDWA4G2aDxaxki+BQFmd8/eOQRg\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:34:22 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Unenrolled successfully\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "50"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"32-uCVS4Rrjj51axozHDkU6DZx37hY\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:34:56 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Enrollment not found\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/enroll/{{course_1}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/enroll/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"enroll",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-kpVgwG3U24WgwQ4+BaMhf/H0bC8\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:55:39 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Students only.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/courses",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses"
+					]
+				},
+				"description": "Gets all available courses\nRuns for student and teacher roles"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1997"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"7cd-T8LCigddkpIS2sKxawmpzE36bxI\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:36:29 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"69d2bd8b0e96a4608a82432a\",\n        \"title\": \"Full Stack Development\",\n        \"description\": \"Learn Frontend, Backend, and DevOps.\",\n        \"teacherId\": \"69c8213cb15672989901968b\",\n        \"teacherName\": \"ganesh K\",\n        \"createdAt\": \"2026-04-05T19:52:43.175Z\",\n        \"updatedAt\": \"2026-04-05T19:52:43.175Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    },\n    {\n        \"_id\": \"69cc13ac32424f943d70ead9\",\n        \"title\": \"abc\",\n        \"description\": \"xyz\",\n        \"teacherId\": \"69c795faa18edb3cfcda8bba\",\n        \"teacherName\": \"Anonymous\",\n        \"createdAt\": \"2026-03-31T18:34:20.049Z\",\n        \"updatedAt\": \"2026-03-31T18:34:20.049Z\",\n        \"__v\": 0,\n        \"studentCount\": 0\n    },\n    {\n        \"_id\": \"69cbb19fac1a4fbb2ffc9841\",\n        \"title\": \"Networks and Graphs\",\n        \"description\": \"Application World Real\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:35:59.599Z\",\n        \"updatedAt\": \"2026-03-31T11:50:00.830Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    },\n    {\n        \"_id\": \"69cbb11dac1a4fbb2ffc9829\",\n        \"title\": \"Graphs and Social Networks\",\n        \"description\": \"The analysis of graph representations, properties, algorithms and real world applications\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:33:49.865Z\",\n        \"updatedAt\": \"2026-03-31T11:33:49.865Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    },\n    {\n        \"_id\": \"69ca1dd2c4a82e4522dd3951\",\n        \"title\": \"Database Management System\",\n        \"description\": \"Learning about the what, why, & how of DBs.\",\n        \"teacherId\": \"69c8213cb15672989901968b\",\n        \"teacherName\": \"ganesh K\",\n        \"createdAt\": \"2026-03-30T06:53:06.825Z\",\n        \"updatedAt\": \"2026-03-30T06:53:06.825Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    },\n    {\n        \"_id\": \"69c79636a18edb3cfcda8bc9\",\n        \"title\": \"Cloud Computing\",\n        \"description\": \"Theory and implementation about cloud computing\",\n        \"teacherId\": \"69c795faa18edb3cfcda8bba\",\n        \"teacherName\": \"Anonymous\",\n        \"createdAt\": \"2026-03-28T08:49:58.414Z\",\n        \"updatedAt\": \"2026-03-28T08:49:58.414Z\",\n        \"__v\": 0,\n        \"studentCount\": 4\n    },\n    {\n        \"_id\": \"69c6c1767c5660eb810bffd4\",\n        \"title\": \"AI/ML\",\n        \"description\": \"rhrthteryhrehyrehrhgrf\",\n        \"teacherId\": \"69c6bf7d7c5660eb810bff24\",\n        \"teacherName\": \"Leon\",\n        \"createdAt\": \"2026-03-27T17:42:14.861Z\",\n        \"updatedAt\": \"2026-03-27T17:42:14.861Z\",\n        \"__v\": 0,\n        \"studentCount\": 2\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses/my",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/courses/my",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses",
+						"my"
+					]
+				},
+				"description": "Gets all courses under the user (teacher only)"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses/my",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"my"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:37:55 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses/my",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"my"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "627"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"273-fwv2pFYmrtynczffOlBvHRoS0Vs\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:56:08 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"69cbb19fac1a4fbb2ffc9841\",\n        \"title\": \"Networks and Graphs\",\n        \"description\": \"Application World Real\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:35:59.599Z\",\n        \"updatedAt\": \"2026-03-31T11:50:00.830Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    },\n    {\n        \"_id\": \"69cbb11dac1a4fbb2ffc9829\",\n        \"title\": \"Graphs and Social Networks\",\n        \"description\": \"The analysis of graph representations, properties, algorithms and real world applications\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:33:49.865Z\",\n        \"updatedAt\": \"2026-03-31T11:33:49.865Z\",\n        \"__v\": 0,\n        \"studentCount\": 1\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses/{{course_1}}/students",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/courses/{{course_1}}/students",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses",
+						"{{course_1}}",
+						"students"
+					]
+				},
+				"description": "Gets student list for a specific course (only for teacher owning the course)"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}/students",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}",
+								"students"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:39:30 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}/students",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}/students",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}",
+								"students"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "212"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"d4-Vb0UXXbgXVsf5gWr7Omw6H5crPI\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:57:29 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"69c820e8b156729899019629\",\n        \"email\": \"23bcs050@iiitdwd.ac.in\",\n        \"name\": \"GANESH KUMATOLE IIIT Dharwad\",\n        \"photo\": \"https://lh3.googleusercontent.com/a/ACg8ocLhpZvg-KatBNyHoN__FCeyM8t_XucMDhiDHhPKRW8AZCgO=s96-c\"\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Graphs\",\n    \"description\": \"We learn new things daily\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/courses",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses"
+					]
+				},
+				"description": "Creates course (teacher only)\n\nBody requirement: Title and Description"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"Title\": \"Networks and Graphs\",\n    \"Description\": \"We learn new things daily\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:42:42 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Graphs\",\n    \"description\": \"We learn new things daily\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "274"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"112-TDEBrSVZw/BBzPURC/u/1FEj2+0\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 20:02:28 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"course\": {\n        \"title\": \"Graphs\",\n        \"description\": \"We learn new things daily\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"_id\": \"69d562d43bc47ae6b4ef805a\",\n        \"createdAt\": \"2026-04-07T20:02:28.906Z\",\n        \"updatedAt\": \"2026-04-07T20:02:28.906Z\",\n        \"__v\": 0\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses/{{course_1}}",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Graphs and Social Networks\",\n    \"description\": \"We do not do anything lol\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/courses/{{course_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses",
+						"{{course_1}}"
+					]
+				},
+				"description": "Edits course information (only for teacher that owns the course)"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"Title\": \"Networks and Graphs\",\n    \"Description\": \"We do not do anything lol\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:45:53 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Graphs and Social Networks\",\n    \"description\": \"We do not do anything lol\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "294"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"126-ZH1ACGALk3ebN7zahqcJES8aCqQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 20:04:33 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"course\": {\n        \"_id\": \"69cbb11dac1a4fbb2ffc9829\",\n        \"title\": \"Graphs and Social Networks\",\n        \"description\": \"We do not do anything lol\",\n        \"teacherId\": \"69cba10cac1a4fbb2ffc97bd\",\n        \"teacherName\": \"Suvan Gururaj\",\n        \"createdAt\": \"2026-03-31T11:33:49.865Z\",\n        \"updatedAt\": \"2026-04-07T20:04:33.014Z\",\n        \"__v\": 0\n    }\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses/{{course_2}}",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/courses/{{course_2}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses",
+						"{{course_2}}"
+					]
+				},
+				"description": "Deletes course and all its enrollments (only by teacher that owns course)"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses/{{course_2}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_2}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_2}}"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 20:10:23 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses/{{course_2}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_2}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_2}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": null,
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-V6GRnA8g/loSGCV2sS7+jv6YaKE\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 20:11:34 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Course and enrollments deleted\"\n}"
+				}
+			]
+		},
+		{
+			"name": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"courses",
+						"{{course_1}}",
+						"students",
+						"{{student_1}}"
+					]
+				},
+				"description": "Deletes enrollment of specific student from specific course (only by teacher that owns the course)"
+			},
+			"response": [
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}",
+								"students",
+								"{{student_1}}"
+							]
+						}
+					},
+					"status": "Forbidden",
+					"code": 403,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "59"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3b-C1OmUT2+sDTEG4hgScnJKMrFkWQ\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 19:48:14 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": false,\n    \"message\": \"Access denied. Teachers only.\"\n}"
+				},
+				{
+					"name": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/courses/{{course_1}}/students/{{student_1}}",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"courses",
+								"{{course_1}}",
+								"students",
+								"{{student_1}}"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "http://localhost:3000"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Access-Control-Allow-Credentials",
+							"value": "true"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "57"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"39-eOutpnb/owjulqgRoa+uXbt5lN8\""
+						},
+						{
+							"key": "Date",
+							"value": "Tue, 07 Apr 2026 20:09:21 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"success\": true,\n    \"message\": \"Student removed successfully\"\n}"
+				}
+			]
+		}
+	]
+}
