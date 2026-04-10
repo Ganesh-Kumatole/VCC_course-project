@@ -24,7 +24,7 @@ jobs:
       - name: Build and Push Backend
         run: |
           echo "Building Backend Docker Image..."
-          docker build -t us.icr.io/group01-finalproject/group01-backend:latest ./backend
+          docker build -f backend/Dockerfile -t us.icr.io/group01-finalproject/group01-backend:latest .
           
           echo "Pushing Backend Image to IBM Container Registry..."
           docker push us.icr.io/group01-finalproject/group01-backend:latest
@@ -32,7 +32,7 @@ jobs:
       - name: Build and Push Frontend
         run: |
           echo "Building Frontend Docker Image..."
-          docker build -t us.icr.io/group01-finalproject/group01-frontend:latest ./frontend
+          docker build -f frontend/Dockerfile -t us.icr.io/group01-finalproject/group01-frontend:latest .
           
           echo "Pushing Frontend Image to IBM Container Registry..."
           docker push us.icr.io/group01-finalproject/group01-frontend:latest
