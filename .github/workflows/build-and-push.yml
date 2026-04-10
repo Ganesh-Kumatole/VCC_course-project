@@ -1,0 +1,38 @@
+name: Build and Push Docker Images to IBM Cloud
+
+on:
+  push:
+    branches:
+      - main
+      - feature/integration-testing
+      - feature/devops-setup
+  workflow_dispatch:          # Adds a button in GitHub to trigger it manually
+
+jobs:
+  docker-build-push:
+    runs-on: ubuntu-latest    # GitHub's free hosted server
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Log in to IBM Cloud Container Registry (ICR)
+        run: |
+          echo "Logging into us.icr.io..."
+          echo "${{ secrets.IBM_CLOUD_API_KEY }}" | docker login -u iamapikey --password-stdin us.icr.io
+
+      - name: Build and Push Backend
+        run: |
+          echo "Building Backend Docker Image..."
+          docker build -t us.icr.io/group01-finalproject/group01-backend:latest ./backend
+          
+          echo "Pushing Backend Image to IBM Container Registry..."
+          docker push us.icr.io/group01-finalproject/group01-backend:latest
+
+      - name: Build and Push Frontend
+        run: |
+          echo "Building Frontend Docker Image..."
+          docker build -t us.icr.io/group01-finalproject/group01-frontend:latest ./frontend
+          
+          echo "Pushing Frontend Image to IBM Container Registry..."
+          docker push us.icr.io/group01-finalproject/group01-frontend:latest
