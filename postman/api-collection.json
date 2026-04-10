@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "fdb0749a-9f1f-4a0b-897f-549bb3a22320",
 		"name": "VCC_Project_Collection",
-		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"description": "### Course Management Web App API Collection\n\nThis collection contains all the API routes for testing the Authentication, Course Management, and Enrollment features of the CourseHub project.\n\n**Environment Setup:**\nMake sure to select the `VCC_Project_Environment` and configure your `{{session_cookie}}` variable after logging into the application.",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "53511615",
 		"_collection_link": "https://lunar-moon-1409675.postman.co/workspace/Suvan-Gururaj's-Workspace~c41b6864-3a07-4efe-89ed-06b9168795f2/collection/53511615-fdb0749a-9f1f-4a0b-897f-549bb3a22320?action=share&source=collection_link&creator=53511615"
@@ -25,7 +25,7 @@
 				"header": [
 					{
 						"key": "Cookie",
-						"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+						"value": "{{session_cookie}}",
 						"type": "text"
 					}
 				],
@@ -48,7 +48,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
@@ -126,7 +126,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
@@ -307,7 +307,7 @@
 				"header": [
 					{
 						"key": "Cookie",
-						"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+						"value": "{{session_cookie}}",
 						"type": "text"
 					}
 				],
@@ -340,7 +340,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
@@ -419,7 +419,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
@@ -498,7 +498,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
@@ -577,7 +577,7 @@
 						"header": [
 							{
 								"key": "Cookie",
-								"value": "s%3AZrdKipHT68sBeNv1rdH0N-9QxYBzZGbi.9DuQmOF2NmyDV5GX8CuWdNVS05K9XiwW2TPVg8xGxVY",
+								"value": "{{session_cookie}}",
 								"type": "text"
 							}
 						],
