@@ -1,0 +1,50 @@
+# ============================================================
+# .dockerignore — Project Root Level
+# ============================================================
+# Excludes files/folders from the Docker build context.
+# This speeds up builds (smaller context sent to Docker daemon)
+# and prevents secrets from being baked into images.
+#
+# This applies when the build context is "." (project root),
+# which is the case for the backend service in docker-compose.
+# ============================================================
+
+# Git internals — never needed inside an image
+.git
+.gitignore
+.gitattributes
+
+# The frontend is built by a separate Docker service.
+# Exclude it from the backend build context entirely.
+frontend/
+
+# Local dependencies — Docker installs fresh inside the image
+node_modules/
+
+# NEVER bake .env files into an image!
+# Secrets are injected at runtime via docker-compose env_file.
+.env
+.env.*
+*.env
+
+# Docker files themselves
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs that shouldn't be in the image
+*.log
+logs/
+npm-debug.log*
+
+# Documentation
+README.md
+docs/

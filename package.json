@@ -1,7 +1,7 @@
 {
-  "name": "coursehub-express-app",
+  "name": "group01-finalproject",
   "version": "1.0.0",
-  "description": "Minimal Express web app for CourseHub",
+  "description": "Full-stack web app for Group01 Final Project — Virtualization and Cloud",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
